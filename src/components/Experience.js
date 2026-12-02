@@ -1,153 +1,192 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { experience } from '../data/experience';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Briefcase, Calendar, ChevronDown } from 'lucide-react';
+import { cn } from '../lib/utils';
 
 const Experience = () => {
+  const [expandedIndices, setExpandedIndices] = useState({});
+
+  const toggleItem = (index) => {
+    setExpandedIndices((prev) => ({
+      ...prev,
+      [index]: !prev[index],
+    }));
+  };
+
   return (
     <section id="experience" className="py-16 sm:py-20 lg:py-24 relative overflow-hidden">
       {/* Animated background elements */}
       <div className="absolute inset-0 -z-10">
-        <motion.div 
+        <motion.div
           className="absolute top-10 right-10 w-40 h-40 bg-gradient-to-r from-blue-500/5 to-purple-500/5 rounded-full blur-xl"
-          animate={{ 
+          animate={{
             x: [0, -20, 0],
             y: [0, 20, 0],
-            scale: [1, 1.1, 1]
+            scale: [1, 1.1, 1],
           }}
-          transition={{ 
+          transition={{
             duration: 10,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: 'easeInOut',
           }}
         />
-        <motion.div 
+        <motion.div
           className="absolute bottom-10 left-10 w-32 h-32 bg-gradient-to-r from-pink-500/5 to-orange-500/5 rounded-full blur-lg"
-          animate={{ 
+          animate={{
             x: [0, 30, 0],
             y: [0, -30, 0],
-            scale: [1, 0.9, 1]
+            scale: [1, 0.9, 1],
           }}
-          transition={{ 
+          transition={{
             duration: 8,
             repeat: Infinity,
-            ease: "easeInOut",
-            delay: 3
+            ease: 'easeInOut',
+            delay: 3,
           }}
         />
       </div>
 
       <div className="container">
-        <motion.div 
+        <motion.div
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
-            Work Experience
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-2">
+            EXPERIENCE
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+            My Work &amp; Internships
           </h2>
+          <div className="w-12 h-1 mx-auto mt-3 rounded-full bg-gradient-to-r from-primary to-purple-500" />
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <motion.div 
-            className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-purple-500 to-pink-500"
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
-          />
+        <div className="max-w-3xl mx-auto relative">
+          {/* Thin vertical timeline line */}
+          <div className="absolute left-3.5 sm:left-4 -translate-x-1/2 top-2 bottom-2 w-[1.5px]">
+            <motion.div
+              className="w-full h-full bg-gradient-to-b from-primary/70 via-purple-500/50 to-pink-500/20 origin-top"
+              initial={{ scaleY: 0 }}
+              whileInView={{ scaleY: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            />
+          </div>
 
-          <div className="space-y-8">
-            {experience.map((exp, index) => (
-              <motion.div
-                key={index}
-                className="relative pl-12"
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                {/* Timeline dot */}
-                <motion.div 
-                  className="absolute left-2 top-0 w-4 h-4 bg-gradient-to-r from-primary to-purple-500 rounded-full border-2 border-background shadow-lg z-10 cursor-pointer"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
+          <div className="space-y-5">
+            {experience.map((exp, index) => {
+              const isExpanded = Boolean(expandedIndices[index]);
+              const detailsId = `experience-details-${index}`;
+
+              return (
+                <motion.div
+                  key={index}
+                  className="relative pl-10 sm:pl-12"
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.3, delay: index * 0.1 + 0.2 }}
-                  whileHover={{ 
-                    scale: 1.4,
-                    boxShadow: "0 0 12px hsl(var(--primary))"
-                  }}
-                />
-
-                {/* Floating accent */}
-                <motion.div 
-                  className="absolute -top-1 -right-1 w-3 h-3 bg-gradient-to-r from-pink-500 to-orange-500 rounded-full opacity-60"
-                  animate={{ 
-                    scale: [1, 1.3, 1],
-                    opacity: [0.6, 0.9, 0.6]
-                  }}
-                  transition={{ 
-                    duration: 2,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-
-                <motion.div 
-                  className="rounded-xl border border-border/50 hover:border-primary/30 bg-card/50 backdrop-blur-sm p-6 shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 relative group"
-                  whileHover={{ 
-                    scale: 1.015,
-                  }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
                 >
-                  {/* Glowing background behind card on hover */}
-                  <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-purple-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-500 blur-sm" />
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                    <div>
-                      <motion.h3 
-                        className="text-lg font-semibold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent"
-                        whileHover={{ scale: 1.02 }}
-                      >
-                        {exp.title}
-                      </motion.h3>
-                      <motion.p 
-                        className="text-sm text-primary font-medium"
-                        whileHover={{ scale: 1.01 }}
-                      >
-                        {exp.company}
-                      </motion.p>
-                    </div>
-                    <motion.span 
-                      className="text-xs text-muted-foreground bg-gradient-to-r from-muted/30 to-muted/50 px-3 py-1 rounded-full border border-border/50"
-                      whileHover={{ scale: 1.05 }}
+                  {/* Small circular timeline marker */}
+                  <div className="absolute left-3.5 sm:left-4 -translate-x-1/2 top-5 w-7 h-7 sm:w-8 sm:h-8 z-10">
+                    <motion.div
+                      className={cn(
+                        'w-full h-full rounded-full bg-background border flex items-center justify-center shadow-md transition-colors duration-300',
+                        isExpanded
+                          ? 'border-primary shadow-[0_0_12px_hsl(var(--primary)/0.35)]'
+                          : 'border-primary/50'
+                      )}
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.3, delay: index * 0.1 + 0.15 }}
                     >
-                      {exp.period}
-                    </motion.span>
+                      <Briefcase className="w-3.5 h-3.5 text-primary" />
+                    </motion.div>
                   </div>
-                  
-                  <ul className="space-y-2">
-                    {exp.bullets.map((bullet, bulletIndex) => (
-                      <motion.li 
-                        key={bulletIndex}
-                        className="text-sm text-muted-foreground leading-relaxed flex items-start gap-2"
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: (index * 0.1) + (bulletIndex * 0.05) }}
+
+                  {/* Compact expandable card */}
+                  <div
+                    className={cn(
+                      'group rounded-xl border bg-card/70 backdrop-blur-sm shadow-lg transition-all duration-300 overflow-hidden',
+                      isExpanded
+                        ? 'border-primary/40 shadow-xl'
+                        : 'border-border/60 hover:border-primary/35'
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleItem(index)}
+                      aria-expanded={isExpanded}
+                      aria-controls={detailsId}
+                      className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 cursor-pointer hover:bg-muted/20 transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <h3 className="text-base sm:text-lg font-semibold text-foreground leading-snug break-words">
+                          {exp.title}
+                        </h3>
+                        <p className="text-sm font-medium text-primary mt-1 break-words">
+                          {exp.company}
+                        </p>
+                        <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-2">
+                          <Calendar className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{exp.period}</span>
+                        </p>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'mt-0.5 flex-shrink-0 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors duration-200',
+                          isExpanded
+                            ? 'bg-primary/10 border-primary/40 text-primary'
+                            : 'bg-muted/40 border-border/50 text-muted-foreground group-hover:text-foreground group-hover:border-border'
+                        )}
                       >
-                        <motion.div 
-                          className="w-1.5 h-1.5 bg-gradient-to-r from-primary to-purple-500 rounded-full mt-2 flex-shrink-0"
-                          whileHover={{ scale: 1.5 }}
+                        <ChevronDown
+                          className={cn(
+                            'w-4 h-4 transition-transform duration-300 ease-out',
+                            isExpanded && 'rotate-180'
+                          )}
                         />
-                        <span>{bullet}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isExpanded && (
+                        <motion.div
+                          id={detailsId}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-4 sm:px-5 pb-4 sm:pb-5 pt-0">
+                            <div className="border-t border-border/50 pt-4">
+                              <ul className="space-y-2.5">
+                                {exp.bullets.map((bullet, bulletIndex) => (
+                                  <li
+                                    key={bulletIndex}
+                                    className="text-sm text-muted-foreground leading-relaxed flex items-start gap-2.5"
+                                  >
+                                    <span className="w-1.5 h-1.5 bg-gradient-to-r from-primary to-purple-500 rounded-full mt-2 flex-shrink-0" />
+                                    <span>{bullet}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </motion.div>
-              </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

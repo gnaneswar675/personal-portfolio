@@ -73,7 +73,7 @@ const Header = () => {
             <li><a className="hover:text-primary transition-colors" href="#contact" onClick={(e) => scrollToSection('contact', e)}>Contact</a></li>
             <li>
               <a
-                href="https://drive.google.com/file/d/1_OtO8q8oEXAhFz-U4wwyIwITpDH1erPr/view?usp=drive_link"
+                href="https://gnaneswarthavva.vercel.app/"
                 download="Resume.pdf"
                 className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm hover:bg-accent hover:text-accent-foreground transition-colors"
               >

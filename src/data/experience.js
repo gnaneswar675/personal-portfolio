@@ -2,7 +2,7 @@ export const experience = [
   {
     title: "Microsoft Learn Student Community (MLSC) Member At VIIT",
     company: "MICROSOFT LEARN STUDENT COMMUNITY",
-    period: "September 2025 - Present",
+    period: "September 2025 - December 2026",
     bullets: [
       "Actively guided students in learning Microsoft Power Tools such as Excel, Word, PowerPoint, Power BI, and basics of Business Analytics.",
       "Conducted interactive learning sessions and hands-on workshops to improve students’ practical skills with productivity tools.",
@@ -23,5 +23,5 @@ export const experience = [
       "Identified and fixed bugs, improved code efficiency, and enhanced application performance.",
     ],
   },
-  
+
 ];

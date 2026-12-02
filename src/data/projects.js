@@ -14,6 +14,37 @@ export const projects = [
     },
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'Supabase', 'Clerk', 'Groq AI', 'React Flow'],
   },
+
+  {
+    title: 'Civic Solver',
+    period: 'June 2025 - July 2025',
+    bullets: [
+      'The platform allows citizens to report local issues by submitting descriptions, images, and locations, making problems visible to the entire community.',
+      'Local authorities can use a dedicated dashboard to monitor reported issues, prioritize them based on importance, and update their status to ensure timely resolution.',
+      'The project is developed using the MERN stack, with React.js for the frontend and Node.js with Express.js for the backend.',
+      'MongoDB Atlas is used for database management, with APIs tested using Postman and development carried out in VS Code.',
+    ],
+    links: {
+      code: 'https://github.com/gnaneswar675/civicsolver',
+      demo: 'https://civicsolver675.vercel.app/',
+    },
+    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'HTML', 'CSS', 'Postman API',],
+  },
+  {
+    title: 'CodeForge',
+    period: 'February 2026',
+    bullets: [
+      'Developed a community reporting platform that allows citizens to report and track local civic issues.',
+      'Implemented issue submissions, community voting, and status updates using REST APIs and CRUD operations.',
+      'Integrated Cloudinary for image and media storage.',
+      'Created an admin dashboard to review reports and manage issue statuses.',
+    ],
+    links: {
+      code: 'https://github.com/gnaneswar675/CodeForge',
+      demo: 'https://codeforge675.vercel.app/',
+    },
+    tags: ['Clerk', 'MongoDB', 'Express.js', 'React.js', 'Node.js', 'HTML', 'CSS', 'Postman API',],
+  },
   {
     title: 'Vendora',
     period: 'May 2026',
@@ -28,36 +59,6 @@ export const projects = [
       demo: 'https://vendora-675.vercel.app/',
     },
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Framer Motion'],
-  },
-  {
-    title: 'Civic Solver',
-    period: 'June 2025 - July 2025',
-    bullets: [
-      'The platform allows citizens to report local issues by submitting descriptions, images, and locations, making problems visible to the entire community.',
-      'Local authorities can use a dedicated dashboard to monitor reported issues, prioritize them based on importance, and update their status to ensure timely resolution.',
-      'The project is developed using the MERN stack, with React.js for the frontend and Node.js with Express.js for the backend.',
-      'MongoDB Atlas is used for database management, with APIs tested using Postman and development carried out in VS Code.',
-    ],
-    links: {
-      code: 'https://github.com/gnaneswar675/community-report-frontend',
-      demo: 'https://community-report.onrender.com/',
-    },
-    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'HTML', 'CSS', 'Postman API',],
-  },
-  {
-    title: 'Question Management Sheet',
-    period: 'February 2026',
-    bullets: [
-      'Built an interactive single-page web application with a hierarchical structure (Topic → Subtopic → Questions).',
-      'Implemented expand/collapse navigation for focused and intuitive content browsing.',
-      'Added real-time CRUD operations using reusable React components.',
-      'Designed a fully responsive UI optimized for both mobile and desktop using Tailwind CSS.',
-    ],
-    links: {
-      code: 'https://github.com/gnaneswar675/question-management-sheet',
-      demo: 'https://codolio-sheet.vercel.app',
-    },
-    tags: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'HTML', 'CSS', 'Postman API',],
   },
   {
     title: 'VIIT Conference App',
